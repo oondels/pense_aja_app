@@ -124,10 +124,17 @@ No modelo-alvo:
 ### Endpoint atual
 
 - `POST ${NOTIFICATION_API}/notification/`
+- Em container Docker na rede `dass_private`: `NOTIFICATION_API=http://notification-service:6752`
+- Fora do Docker (host local): `NOTIFICATION_API=http://localhost:6752`
 
 ### Header obrigatório
 
 - `x-api-key: ${NOTIFICATION_API_KEY}`
+
+### Resiliência e observabilidade
+
+- Timeout HTTP de 5 segundos por requisição (`timeout: 5000`).
+- Logs de falha são sanitizados (`code`, `status`, `message`) sem expor `x-api-key`, headers ou PII.
 
 ### Uso atual
 
@@ -171,6 +178,7 @@ O modelo-alvo admite provedores externos para voucher ou fulfillment digital. Qu
 - build TypeScript para `dist/`
 - runtime Node exposto em `2512`
 - usa `.env.production`
+- execução de migrations em produção: `npm run migrate:run:prod` (`node dist/scripts/run-migrations.js`)
 
 ### Frontend container
 
