@@ -293,8 +293,9 @@ export const PenseAjaService = {
 
     const missingFields = requiredFields.filter((field) => !data[field]);
     if (missingFields.length > 0) {
-      throw new Error(
-        `Campos obrigatórios ausentes ou inválidos: ${missingFields.join(", ")}`
+      throw new CustomError(
+        `Campos obrigatórios ausentes ou inválidos: ${missingFields.join(", ")}`,
+        400
       );
     }
 

@@ -3,15 +3,27 @@ import { api, commonApi } from "./httpClient"
 export const registerPenseAja = async (penseAjaData, matricula, emit, userData, showExplosion) => {
   const dassOffice = localStorage.getItem("unidadeDass");
   if (!dassOffice) {
-    notification.value.showPopup("warning", "Aviso!", "Unidade do colaborador não encontrada.", 3000);
-    return;
-  }
-
-  if (!penseAjaData?.projectName || !penseAjaData?.projectDate || !penseAjaData?.situationBefore || !penseAjaData?.situationNow) {
     emit("notify", {
       type: "warning",
       title: "Aviso!",
-      message: "Preencha todos os campos necessários.",
+      message: "Unidade do colaborador não encontrada.",
+      time: 3000
+    });
+    return;
+  }
+
+  if (
+    !penseAjaData?.projectName ||
+    !penseAjaData?.projectDate ||
+    !penseAjaData?.situationBefore ||
+    !penseAjaData?.situationNow ||
+    !penseAjaData?.setor ||
+    !penseAjaData?.factory
+  ) {
+    emit("notify", {
+      type: "warning",
+      title: "Aviso!",
+      message: "Preencha todos os campos necessários (incluindo setor e fábrica).",
       time: 3500
     });
     return;
