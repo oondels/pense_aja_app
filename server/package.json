@@ -8,6 +8,7 @@
     "dev": "DEV_ENV=development nodemon --watch './**/*.ts' --exec ts-node ./src/penseAja.ts",
     "dev-win": "set DEV_ENV=development && nodemon --watch './**/*.ts' --exec ts-node ./src/penseAja.ts",
     "migrate:run": "ts-node ./src/scripts/run-migrations.ts",
+    "migrate:run:prod": "node dist/scripts/run-migrations.js",
     "migrate:revert": "ts-node ./src/scripts/revert-last-migration.ts",
     "backfill:catalog": "ts-node ./src/scripts/backfill-catalog.ts",
     "backfill:ledger": "ts-node ./src/scripts/backfill-ledger.ts",
